@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline OCR Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="app">
+
+    <header>
+        <h1>OCR Studio</h1>
+        <p>Secure • Offline • Instant Text Extraction</p>
+    </header>
+
+    <div class="card">
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+
+            <label class="drop-zone">
+                <input type="file" name="image" id="imageInput" required>
+                <div class="drop-content">
+                    <span class="icon"></span>
+                    <p>Drag & Drop Image<br>or <b>Click to Browse</b></p>
+                </div>
+            </label>
+
+            <img id="preview" class="preview">
+
+            <button type="submit" class="btn">Run OCR</button>
+
+            <div class="loader" id="loader"></div>
+        </form>
+
+        {% if json_ready %}
+        <div class="result-box">
+
+            <h3>Extracted Text</h3>
+            <div class="text-output">
+                {{ extracted_text }}
+            </div>
+
+            <h3 style="margin-top:20px;">JSON Preview</h3>
+            <pre class="json-output">
+{
+  "image_name": "{{ json_file.replace('.json','') }}",
+  "extracted_text": "{{ extracted_text }}"
+}
+            </pre>
+
+            <a href="{{ url_for('download', filename=json_file) }}" class="download">
+                Download JSON
+            </a>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer>
+        Built with Flask • OpenCV • Tesseract
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
